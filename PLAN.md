@@ -27,9 +27,11 @@ De site is **geen** voortzetting van de Gelderse Sport Federatie en doet zich oo
 
 ## Cloudflare-regels (Rules > Redirect Rules), alle 301 en zonder querystring
 
+Status 11-12-2026: zone aangemaakt (Free), SSL Full (strict) en regels 1-3 actief. Nameservers bij Theory7 omgezet naar earl.ns.cloudflare.com en uma.ns.cloudflare.com. www gaat al via GitHub Pages naar de apex, dus regel 4 is niet nodig.
+
 1. `http.request.uri.path eq "/Gemeenten/landelijke_subsidiemogelijkheden_3352.ht"` → `https://gelderlandsportland.nl/Gemeenten/landelijke_subsidiemogelijkheden_3352.html`
 2. `lower(http.request.uri.path) in {"/default.asp" "/printdefault.asp" "/default.aspx"}` → `https://gelderlandsportland.nl/sportbeleid-gemeenten-gelderland/`
 3. `lower(http.request.uri.path) in {"/news.asp" "/printnews.asp" "/news.aspx"}` → `https://gelderlandsportland.nl/bewegen-en-gezondheid/`
 4. `www.gelderlandsportland.nl/*` → `https://gelderlandsportland.nl/${1}` (querystring behouden)
 
-DNS bij Cloudflare: apex-A-records naar GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153), `www` als CNAME naar `bramspeelman.github.io`. Zet die eerst op DNS-only, zodat GitHub het certificaat kan uitgeven, en daarna op proxied met SSL op "Full".
+DNS bij Cloudflare: apex-A-records naar GitHub Pages (185.199.108.153, .109.153, .110.153, .111.153), proxied. `www` is een CNAME naar `bramspeelman.github.io`, ook proxied. Het GitHub-certificaat was al uitgegeven voordat de proxy aanging.
