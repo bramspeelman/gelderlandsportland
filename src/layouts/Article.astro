@@ -1,0 +1,28 @@
+---
+import Base from './Base.astro';
+interface Props { fm: { title: string; seoTitle?: string; description: string; updated?: string; kicker?: string }; path: string; }
+const { fm, path } = Astro.props;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: fm.title, description: fm.description,
+  dateModified: fm.updated, inLanguage: 'nl-NL', mainEntityOfPage: new URL(path, 'https://gelderlandsportland.nl').href,
+  author: { '@type': 'Organization', name: 'Redactie Gelderland Sportland', url: 'https://gelderlandsportland.nl/over-deze-site/' },
+  publisher: { '@type': 'Organization', name: 'Gelderland Sportland', url: 'https://gelderlandsportland.nl/' },
+};
+const nice = fm.updated ? new Date(fm.updated).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+---
+<Base title={fm.seoTitle ?? fm.title} description={fm.description} path={path}>
+  <article class="article">
+    <header class="art-head">
+      <div class="wrap narrow">
+        {fm.kicker && <p class="kicker">{fm.kicker}</p>}
+        <h1>{fm.title}</h1>
+        <p class="byline">Door de redactie van Gelderland Sportland{nice && <> · bijgewerkt <time datetime={fm.updated}>{nice}</time></>}</p>
+      </div>
+    </header>
+    <div class="wrap narrow prose">
+      <slot />
+      <aside class="note">Regelingen en regels veranderen. Controleer daarom altijd de officiële pagina die we per onderdeel noemen. Meer over hoe deze site werkt lees je op <a href="/over-deze-site/">over deze site</a>.</aside>
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+</Base>

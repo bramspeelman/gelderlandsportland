@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Pagina niet gevonden | Gelderland Sportland" description="Deze pagina bestaat niet (meer)." path="/404.html">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="hero">
+    <div class="wrap">
+      <h1>Deze pagina bestaat niet (meer)</h1>
+      <p>Misschien zocht je een pagina van de oude site op dit adres. Die bestaat niet meer. Kijk hieronder of je onderwerp ertussen staat.</p>
+      <p style="margin-top:1.5rem"><a class="btn" href="/">Naar de homepage</a></p>
+    </div>
+  </section>
+  <!-- Vangnet zolang de Cloudflare-regels nog niet actief zijn: oude .asp-adressen doorsturen. -->
+  <script is:inline>
+    (function () {
+      var p = location.pathname.toLowerCase();
+      var map = {
+        '/default.asp': '/sportbeleid-gemeenten-gelderland/', '/printdefault.asp': '/sportbeleid-gemeenten-gelderland/', '/default.aspx': '/sportbeleid-gemeenten-gelderland/',
+        '/news.asp': '/bewegen-en-gezondheid/', '/printnews.asp': '/bewegen-en-gezondheid/', '/news.aspx': '/bewegen-en-gezondheid/',
+        '/gemeenten/landelijke_subsidiemogelijkheden_3352.ht': '/Gemeenten/landelijke_subsidiemogelijkheden_3352.html'
+      };
+      if (map[p]) location.replace(map[p]);
+    })();
+  </script>
+</Base>

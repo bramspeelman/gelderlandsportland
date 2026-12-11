@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import home from '../teksten/home.json';
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Gelderland Sportland', url: 'https://gelderlandsportland.nl/', inLanguage: 'nl-NL' };
+---
+<Base title={home.seoTitle} description={home.description} path="/">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Onafhankelijke infosite</p>
+      <h1>{home.h1}</h1>
+      {home.intro.map((p) => <p set:html={p} />)}
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="feature" aria-labelledby="feat">
+      <div>
+        <p class="kicker">Voor besturen van sportverenigingen</p>
+        <h2 id="feat">{home.feature.title}</h2>
+        <p set:html={home.feature.html} />
+        <a class="btn" href="/alcoholbeleid-sportvereniging/">{home.feature.cta}</a>
+      </div>
+    </section>
+    <h2 class="section-title">Alles op een rij</h2>
+    <div class="cards">
+      {home.cards.map((c) => (
+        <section class="card">
+          <h2><a href={c.href}>{c.title}</a></h2>
+          <p set:html={c.html} />
+                  </section>
+      ))}
+    </div>
+    <p style="margin:0 0 3rem;color:var(--muted)" set:html={home.about} />
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(site)} />
+</Base>

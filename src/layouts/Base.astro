@@ -1,0 +1,58 @@
+---
+interface Props { title: string; description: string; path: string; }
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, 'https://gelderlandsportland.nl').href;
+const nav = [
+  { href: '/Gemeenten/landelijke_subsidiemogelijkheden_3352.html', label: 'Subsidies' },
+  { href: '/sportbeleid-gemeenten-gelderland/', label: 'Sportbeleid' },
+  { href: '/alcoholbeleid-sportvereniging/', label: 'Alcoholbeleid' },
+  { href: '/bewegen-en-gezondheid/', label: 'Bewegen' },
+  { href: '/aangepast-sporten-gelderland/', label: 'Aangepast sporten' },
+];
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nl_NL" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/site.css" />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#inhoud">Naar de inhoud</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="/" aria-label="Gelderland Sportland, naar de homepage">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Gelderland <b>Sportland</b></span>
+      </a>
+      <nav aria-label="Hoofdmenu">
+        <ul>
+          {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="inhoud">
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p><b>Gelderland Sportland</b> is een onafhankelijke informatiesite over sporten en bewegen in Gelderland. We hebben geen band met de Gelderse Sport Federatie, Sportservice Gelderland, de provincie of een gemeente.</p>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/over-deze-site/">Over deze site</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

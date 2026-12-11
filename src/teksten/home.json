@@ -1,0 +1,36 @@
+{
+  "seoTitle": "Sport en bewegen in Gelderland | Gelderland Sportland",
+  "description": "Praktische uitleg over sport en bewegen in Gelderland: kantinebeleid, subsidies, sportakkoorden en beweegrichtlijnen, met link naar de officiële bron.",
+  "h1": "Sport en bewegen in Gelderland: regels, geld en gezond bewegen",
+  "intro": [
+    "Je vindt hier praktische antwoorden over sport en bewegen in Gelderland. Voor bestuurders en vrijwilligers van verenigingen, voor medewerkers van gemeenten en voor iedereen die zelf wil sporten of bewegen. Bij elk onderwerp verwijzen we naar de officiële bron die erover gaat."
+  ],
+  "feature": {
+    "title": "Alcoholbeleid in de sportkantine",
+    "html": "Sinds 1 juli 2021 geldt de Alcoholwet als opvolger van de Drank- en Horecawet, ook voor de sportkantine. Draai je de kantine in eigen beheer, dan heb je een vergunning van de gemeente en een bestuursreglement nodig en verkoop je geen alcohol aan jongeren onder de 18 jaar. Lees <a href=\"/alcoholbeleid-sportvereniging/\">wat jouw vereniging moet regelen voor de kantine</a>, van leidinggevenden tot de aanbevolen IVA (Instructie Verantwoord Alcoholschenken) voor barvrijwilligers.",
+    "cta": "Lees wat je vereniging moet regelen"
+  },
+  "cards": [
+    {
+      "href": "/Gemeenten/landelijke_subsidiemogelijkheden_3352.html",
+      "title": "Subsidies voor clubs en gemeenten",
+      "html": "De BOSA (Stimulering bouw en onderhoud sportaccommodaties) loopt via DUS-I, de dienst die de regeling uitvoert voor het ministerie van VWS, en is bedoeld voor stichtingen en verenigingen die als amateursportorganisatie gelden. Voor gemeenten is er de SPUK sport (Specifieke uitkering stimulering sport), die vanaf 2027 opgaat in de SPUK Sport en Bewegen. Regels en rondes veranderen per jaar, dus bekijk het overzicht van de <a href=\"/Gemeenten/landelijke_subsidiemogelijkheden_3352.html\">landelijke subsidies voor sport</a> en controleer daarna altijd de <a href=\"https://www.dus-i.nl/subsidies/sport/stimulering-bouw-en-onderhoud-sportaccommodaties\">actuele regeling bij DUS-I</a>."
+    },
+    {
+      "href": "/sportbeleid-gemeenten-gelderland/",
+      "title": "Sportbeleid en sportakkoorden in Gelderse gemeenten",
+      "html": "Het landelijke Sportakkoord II geeft gemeenten een kader voor een lokaal sportakkoord, dat zij zelf uitwerken. Wil je weten wat jouw gemeente heeft afgesproken en waar je kunt aanhaken? Bekijk het <a href=\"/sportbeleid-gemeenten-gelderland/\">sportbeleid en de sportakkoorden van Gelderse gemeenten</a>."
+    },
+    {
+      "href": "/bewegen-en-gezondheid/",
+      "title": "Hoeveel moet je bewegen?",
+      "html": "De <a href=\"https://www.gezondheidsraad.nl/documenten/adviezen/2017/08/22/beweegrichtlijnen-2017\">Beweegrichtlijnen 2017 van de Gezondheidsraad</a> adviseren volwassenen minstens 2,5 uur per week matig intensief te bewegen plus spier- en botversterkende activiteiten, en kinderen minstens een uur per dag, ook met spier- en botversterkend bewegen. Kort gezegd: meer bewegen en minder stilzitten. Lees meer over de <a href=\"/bewegen-en-gezondheid/\">beweegrichtlijnen en hoeveel we bewegen</a>. Dit zijn adviezen en geen medisch advies; heb je klachten, ga dan naar je huisarts."
+    },
+    {
+      "href": "/aangepast-sporten-gelderland/",
+      "title": "Sporten met een beperking",
+      "html": "Ook met een beperking kun je in Gelderland sporten en bewegen. Uniek Sporten, een programma van Fonds Gehandicaptensport, is er voor sport en bewegen met een beperking; op die site kies je je eigen gemeente. Lees meer over <a href=\"/aangepast-sporten-gelderland/\">sporten met een beperking</a>."
+    }
+  ],
+  "about": "Gelderland Sportland is een onafhankelijke infosite. Lees meer op <a href=\"/over-deze-site/\">wie er achter deze site zit</a>."
+}
